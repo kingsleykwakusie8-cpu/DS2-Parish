@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="theme-color" content="#E7E763">
+    <meta name="msapplication-navbutton-color" content="#E7E763">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#E7E763">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords"
+        content="Catholic Parish, Duadaso Parish, St. Paul Catholic Church, Parish Secretariat, Parish Services, Parish Ministries, Parish Institutions, Parish News, Parish Events, Parish Media Center, Parish Lay Organisations, Parish Societies, Parish Clergy, Mass Times, Priest Corner, Church Information, Parish Donations">
+    <title>Catholic Parish Portal - Official Institutional Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Core CSS Files-->
+    <link rel="shortcut icon" href="./_webfilx/_visualx/img/favicon.jpg">
+    <link rel="apple-touch-icon" href="./_webfilx/_visualx/img/favicon.jpg">
+    <link rel="apple-touch-icon" sizes="72x72" href="./_webfilx/_visualx/img/favicon.jpg">
+    <link rel="apple-touch-icon" sizes="114x114" href="./_webfilx/_visualx/img/favicon.jpg">
+    <link rel="apple-touch-icon" sizes="144x144" href="./_webfilx/_visualx/img/favicon.jpg">
+    <link href="./_webfilx/_visualx/css/bootstrap.min.css?" rel="stylesheet" type="text/css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap"
+        rel="stylesheet">
+    <link href="./_webfilx/_visualx/css/custom.css?v=2610021" rel="stylesheet" type="text/css" />
+    <link href="./_webfilx/_visualx/fonts/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        /* Custom Header Background & Link Text Color */
+        .navbar {
+            background-color: #04142D !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: #E2E8F0 !important;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #FFC107 !important;
+        }
+
+        /* Wide, scrollable dropdown for Lay Organisations & Societies */
+        .lay-dropdown-menu {
+            min-width: 320px;
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+
+        .scroll-strip {
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        .scroll-track {
+            display: flex;
+            gap: 1rem;
+            width: max-content;
+            animation: slideOfficesRight 25s linear infinite;
+        }
+
+        /* Pauses movement when hovering over a card so users can click easily */
+        .scroll-strip:hover .scroll-track {
+            animation-play-state: paused;
+        }
+
+        .scroll-card {
+            width: 198px;
+            flex-shrink: 0;
+            transition: transform 0.30s ease, box-shadow 0.30s ease;
+        }
+
+        .scroll-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Exact half-track shift including the 1rem gap so exit on right = instant entry on left */
+        @keyframes slideOfficesRight {
+            0% {
+                transform: translateX(calc(-50% - 0.2rem));
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .scroll-track {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Target the overlay card inside your hero carousel */
+        #dioceseHeroCarousel .carousel-caption {
+            max-width: 590px;
+            width: 90%;
+            left: 9%;
+            right: auto;
+            top: 75%;
+            bottom: auto;
+            transform: translateY(-50%);
+            padding: 1.75rem 2rem !important;
+            text-align: left;
+        }
+
+        #dioceseHeroCarousel .carousel-item.active .carousel-caption {
+            display: flex !important;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        @media (min-width: 990px) {
+            #parishNavbar .navbar-nav {
+                margin-left: 3rem !important;
+                margin-right: auto !important;
+            }
+        }
+
+        /* Angled Pink Label & Multi-Color Left Strip Accent from Reference Image */
+        .news-ticker-badge {
+            background-color: #e91e63;
+            clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+        }
+    </style>
+</head>
+
+<body class="bg-secondary-subtle text-dark min-vh-100 d-flex flex-column">
+    <div class="bg-secondary-subtle bg-opacity-10 text-dark py-0 px-0">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center small">
+            <div class="d-flex align-items-center gap-3 py-1">
+                <a href="mailto:cpd@duaparish.org"
+                    class="text-dark text-decoration-none fw-semibold d-flex align-items-center gap-1">
+                    <i class="bi bi-envelope-fill text-danger"></i> cpd@duaparish.org
+                </a>
+                <span class="text-muted">|</span>
+                <span class="text-dark small"><i class="bi bi-geo-alt-fill text-danger me-1"></i> Parish Secretariat
+                    &amp;
+                    Parish Services</span>
+            </div>
+            <div class="d-flex align-items-center gap-3 py-1">
+                <a href="mass-times.html" class="btn btn-link text-dark text-decoration-none fw-semibold p-0 small">
+                    <i class="bi bi-telephone-fill text-warning me-1"></i> Contact Us: +233241234567
+                </a>
+                <a href="donate.html" class="btn btn-link text-dark text-decoration-none fw-semibold p-0 small">
+                    <i class="bi bi-heart-fill text-danger me-1"></i> Support Parish
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top border-bottom border-0 shadow-sm py-2"
+        style="background-color: rgba(4, 20, 40, 0.80); color: #ffffff;">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 py-1" href="Duadaso-Parish.html">
+                <div class="rounded-circle overflow-hidden border border-warning border-2 shadow-sm d-inline-flex align-items-center justify-content-center"
+                    style="width: 80px; height: 80px;">
+                    <img src="IMAGE/imageDS2.jpg" alt="St. Paul Parish Logo Crest" class="w-100 h-100 object-fit-cover"
+                        style="transform: scale(1.12);">
+                </div>
+                <div class="d-flex flex-column">
+                    <span class="fw-bold text-warning fs-5 lh-1">Catholic Parish</span>
+                    <span class="fw-bold" style="color: #1ccbc0; letter-spacing: 0.05em;">OF DUADASO</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-primary" type="button" data-bs-toggle="collapse"
+                data-bs-target="#parishNavbar" aria-controls="parishNavbar" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="parishNavbar">
+                <ul
+                    class="navbar-nav ms-lg-4 mb-2 mb-lg-0 fw-semibold gap-lg-1 text-uppercase small align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link active text-primary border-bottom border-warning border-2 pb-1"
+                            href="Duadaso-Parish.html">Home</a>
+                    </li>
+
+                    <!-- ABOUT US DROPDOWN -->
+                    <li class="nav-item dropdown ms-lg-3 mt-2 mt-lg-0">
+                        <a class="btn btn-warning text-dark btn-sm rounded-pill fw-bold shadow-sm dropdown-toggle"
+                            href="history.html" id="aboutUsDropdown" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <i class="bi bi-person-fill text-danger me-1"></i> ABOUT US
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark shadow" aria-labelledby="aboutUsDropdown">
+                            <li>
+                                <a class="dropdown-item text-capitalize" href="history.html">
+                                    <i class="bi bi-clock-history me-2 text-warning"></i>History
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-capitalize" href="mission-vision.html">
+                                    <i class="bi bi-bullseye me-2 text-warning"></i>Mission &amp; Vision
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- PARISH LAY ORGANISATIONS & SOCIETIES DROPDOWN -->
+                    <li class="nav-item dropdown ms-lg-3 mt-2 mt-lg-0">
+                        <a class="nav-link dropdown-toggle" href="lay-organisations.html" id="layOrgDropdown"
+                            role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Parish Lay Organisations &amp; Societies
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark lay-dropdown-menu shadow"
+                            aria-labelledby="layOrgDropdown">
+                            <li>
+                                <a class="dropdown-item dropdown-header text-warning text-uppercase fw-bold"
+                                    href="lay-organisations.html">
+                                    Lay Organisations
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-capitalize" href="lay-organisations.html#council">
+                                    <i class="bi bi-building me-2 text-warning"></i>Parish Pastoral Council
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-capitalize" href="lay-organisations.html#youth">
+                                    <i class="bi bi-people me-2 text-warning"></i>Catholic Youth Organisation (CYO)
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-capitalize" href="lay-organisations.html#women">
+                                    <i class="bi bi-flower1 me-2 text-warning"></i>National Catholic Women's Union
+                                    (NCWU)
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-capitalize" href="lay-organisations.html#men">
+                                    <i class="bi bi-shield-check me-2 text-warning"></i>Catholic Men's Fellowship
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-capitalize" href="lay-organisations.html#knights">
+                                    <i class="bi bi-award me-2 text-warning"></i>Knights &amp; Ladies of Marshall
+                                </a>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <a class="dropdown-item dropdown-header text-warning text-uppercase fw-bold"
+                                    href="societies.html">
+                                    Societies
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-capitalize" href="societies.html#legion-of-mary">
+                                    <i class="bi bi-journal-bookmark me-2 text-warning"></i>Legion of Mary
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-capitalize" href="societies.html#sacred-heart">
+                                    <i class="bi bi-heart-fill me-2 text-warning"></i>Sacred Heart of Jesus &amp;
+                                    Immaculate Heart
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-capitalize" href="societies.html#st-anthony">
+                                    <i class="bi bi-star-fill me-2 text-warning"></i>St. Anthony of Padua Guild
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-capitalize" href="societies.html#st-theresa">
+                                    <i class="bi bi-brightness-high me-2 text-warning"></i>St. Theresa of the Child
+                                    Jesus
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-capitalize" href="societies.html#st-vincent">
+                                    <i class="bi bi-hand-thumbs-up me-2 text-warning"></i>St. Vincent de Paul Society
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-capitalize" href="societies.html#choir-servers">
+                                    <i class="bi bi-music-note-beamed me-2 text-warning"></i>Parish Choir &amp; Altar
+                                    Servers
+                                </a>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-capitalize fw-semibold text-warning" href="societies.html">
+                                    <i class="bi bi-grid me-2"></i>View All Organisations &amp; Societies
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-capitalize" href="join-ministry.html">
+                                    <i class="bi bi-person-plus me-2 text-warning"></i>Join a Ministry
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#institutions">Institutions</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="parish-media.html">
+                            Media Center
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#news">News</a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="flex-grow-1">
+
+        <div class="position-relative bg-dark">
+            <div id="dioceseHeroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel"
+                data-bs-interval="5000">
+
+                <div class="carousel-indicators mb-3">
+                    <button type="button" data-bs-target="#dioceseHeroCarousel" data-bs-slide-to="0"
+                        class="active rounded-circle" style="width: 12px; height: 12px;"></button>
+                    <button type="button" data-bs-target="#dioceseHeroCarousel" data-bs-slide-to="1"
+                        class="rounded-circle" style="width: 12px; height: 12px;"></button>
+                    <button type="button" data-bs-target="#dioceseHeroCarousel" data-bs-slide-to="2"
+                        class="rounded-circle" style="width: 12px; height: 12px;"></button>
+                </div>
+
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="position-relative">
+                            <img src="image/DS2.png" class="d-block w-100 object-fit-cover object-fit-fill opacity-100"
+                                alt="Ordination Ceremony" style="height: 520px;">
+                            <div class="carousel-caption d-none d-md-block text-start bg-opacity-75 p-4 rounded-4 border-start border-warning border-5 max-w-lg mb-4"
+                                style="background-color: rgba(4, 20, 45, 0.85);">
+                                <span class="badge bg-warning text-dark fw-bold px-3 py-2 rounded-pill mb-2">
+                                    <i class="bi bi-brightness-high-fill me-1"></i> Holy Orders 2026
+                                </span>
+                                <h2 class="fw-bold text-white display-6 mb-2">Solemn Ordination of Priests</h2>
+                                <p class="text-light small mb-3">
+                                    Celebrating the gift of the priesthood and religious life in service to God and His
+                                    Holy People across the Parish.
+                                </p>
+
+                                <div>
+                                    <a href="meet-our-clergy.html"
+                                        class="btn btn-warning text-dark fw-bold rounded-pill px-4 btn-sm d-inline-flex align-items-center gap-2 shadow-sm">
+                                        Meet Our Clergy <i class="bi bi-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="position-relative">
+                            <img src="image/DS2 . 2.png"
+                                class="d-block w-100 object-fit-cover object-fit-fill opacity-100" alt="Episcopal Mass"
+                                style="height: 520px;">
+                            <div class="carousel-caption d-none d-md-block text-start bg-opacity-75 p-4 rounded-4 border-start border-warning border-5 max-w-lg mb-4"
+                                style="background-color: rgba(4, 20, 45, 0.85);">
+                                <span class="badge bg-warning text-white fw-bold px-3 py-2 rounded-pill mb-2">
+                                    <i class="bi bi-shield-check me-1"></i> Priest Pastoral Ministry
+                                </span>
+                                <h2 class="fw-bold text-white display-6 mb-2">United in Faith and Apostolic Service</h2>
+                                <p class="text-light small mb-3">
+                                    Guiding our parishes, schools, and health institutions with the light of the Gospel
+                                    and Marian devotion.
+                                </p>
+                                <a href="pastoral-message.html"
+                                    class="btn btn-warning text-white fw-bold rounded-pill px-4 btn-sm d-inline-flex align-items-center gap-2 shadow-sm">
+                                    Read Pastoral Message <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="position-relative">
+                            <img src="image/image (2).png" class="d-block w-100 object-fit-cover opacity-100"
+                                alt="Parish Community" style="height: 520px;">
+                            <div class="carousel-caption d-none d-md-block text-start bg-opacity-75 p-4 rounded-4 border-start border-warning border-5 max-w-lg mb-4"
+                                style="background-color: rgba(4, 20, 45, 0.85);">
+                                <span class="badge bg-warning text-white fw-bold px-3 py-2 rounded-pill mb-2">
+                                    <i class="bi bi-people-fill me-1"></i> Parish Family
+                                </span>
+                                <h2 class="fw-bold text-white display-6 mb-2">Building Vibrant Catholic Communities</h2>
+                                <p class="text-light small mb-3">
+                                    Empowering lay organisations, youth ministries, and deaneries for transformative
+                                    pastoral outreach.
+                                </p>
+                                <div>
+                                    <a href="explore-ministries.html"
+                                        class="btn btn-warning text-dark fw-bold rounded-pill px-4 btn-sm d-inline-flex align-items-center gap-2 shadow-sm">
+                                        Explore Ministries <i class="bi bi-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#dioceseHeroCarousel"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#dioceseHeroCarousel"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="card h-50 bg-secondary-subtle py-0 border-top border-1 text-white shadow">
+            <div class="container py-3">
+
+                <div class="scroll-strip py-2 position-relative overflow-hidden">
+                    <div class="scroll-track">
+
+                        <div class="scroll-card">
+                            <a href="mass-times.html"
+                                class="btn btn-outline-secondary text-dark w-100 fw-bold btn-sm py-4 rounded-4 shadow-sm d-block">
+                                <i class="bi bi-clock-fill text-warning me-1"></i> Mass Times
+                            </a>
+                        </div>
+                        <div class="scroll-card">
+                            <a href="priest-corner.html"
+                                class="btn text-white w-100 fw-bold btn-sm py-4 rounded-4 border-0 shadow-sm d-block"
+                                style="background-color: rgba(4, 20, 40, 0.80);">
+                                <i class="bi bi-person-badge-fill text-white me-1"></i> Priest Corner
+                            </a>
+                        </div>
+                        <div class="scroll-card">
+                            <a href="parish-clergy.html"
+                                class="btn btn-outline-secondary text-dark w-100 fw-bold btn-sm py-4 rounded-4 shadow-sm d-block">
+                                <i class="bi bi-book-half text-warning me-1"></i> Parish Clergy
+                            </a>
+                        </div>
+                        <div class="scroll-card">
+                            <a href="churches.html"
+                                class="btn btn-outline-secondary text-dark w-100 fw-bold btn-sm py-4 rounded-4 shadow-sm d-block">
+                                <i class="bi bi-diagram-3-fill text-warning me-1"></i> Church's
+                            </a>
+                        </div>
+                        <div class="scroll-card">
+                            <a href="parish-media.html"
+                                class="btn btn-outline-secondary text-dark w-100 fw-bold btn-sm py-4 rounded-4 shadow-sm d-block">
+                                <i class="bi bi-play-circle-fill text-warning me-1"></i> Parish Media
+                            </a>
+                        </div>
+                        <div class="scroll-card">
+                            <a href="donate.html"
+                                class="btn text-white w-100 fw-bold btn-sm py-4 rounded-4 border-0 shadow-sm d-block"
+                                style="background-color: rgba(4, 20, 40, 0.80);">
+                                <i class="bi bi-heart-fill me-1"></i> Donate Now
+                            </a>
+                        </div>
+
+                        <div class="scroll-card" aria-hidden="true">
+                            <a href="mass-times.html"
+                                class="btn btn-outline-secondary text-dark w-100 fw-bold btn-sm py-4 rounded-4 shadow-sm d-block">
+                                <i class="bi bi-clock-fill text-warning me-1"></i> Mass Times
+                            </a>
+                        </div>
+                        <div class="scroll-card" aria-hidden="true">
+                            <a href="priest-corner.html"
+                                class="btn text-white w-100 fw-bold btn-sm py-4 rounded-4 border-0 shadow-sm d-block"
+                                style="background-color: rgba(4, 20, 40, 0.80);">
+                                <i class="bi bi-person-badge-fill text-white me-1"></i> Priest Corner
+                            </a>
+                        </div>
+                        <div class="scroll-card" aria-hidden="true">
+                            <a href="parish-clergy.html"
+                                class="btn btn-outline-secondary text-dark w-100 fw-bold btn-sm py-4 rounded-4 shadow-sm d-block">
+                                <i class="bi bi-book-half text-warning me-1"></i> Parish Clergy
+                            </a>
+                        </div>
+                        <div class="scroll-card" aria-hidden="true">
+                            <a href="churches.html"
+                                class="btn btn-outline-secondary text-dark w-100 fw-bold btn-sm py-4 rounded-4 shadow-sm d-block">
+                                <i class="bi bi-diagram-3-fill text-warning me-1"></i> Church's
+                            </a>
+                        </div>
+                        <div class="scroll-card" aria-hidden="true">
+                            <a href="parish-media.html"
+                                class="btn btn-outline-secondary text-dark w-100 fw-bold btn-sm py-4 rounded-4 shadow-sm d-block">
+                                <i class="bi bi-play-circle-fill text-warning me-1"></i> Parish Media
+                            </a>
+                        </div>
+                        <div class="scroll-card" aria-hidden="true">
+                            <a href="donate.html"
+                                class="btn text-white w-100 fw-bold btn-sm py-4 rounded-4 border-0 shadow-sm d-block"
+                                style="background-color: rgba(4, 20, 40, 0.80);">
+                                <i class="bi bi-heart-fill me-1"></i> Donate Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parish News Ticker + The Priest / Mission / Vision Section (Matching Reference Image) -->
+        <section class="py-4 bg-light border-bottom border-light">
+            <div class="container">
+                <!-- Ticker Bar -->
+                <div class="d-flex align-items-stretch bg-dark text-white shadow-sm mb-4 overflow-hidden">
+                    <div
+                        class="news-ticker-badge text-white fw-semibold px-4 py-2 d-flex align-items-center flex-shrink-0 small">
+                        Parish News
+                    </div>
+                    <div class="d-flex align-items-center flex-grow-1 px-3 py-2 overflow-hidden">
+                        <marquee class="small fw-semibold m-0 text-uppercase" scrollamount="6">
+                            THE 2026 DUADASO PARISH PROVINCIAL CHRISTMAS PROGRAM HELD AT ST. PAUL CATHOLIC CHURCH
+                            &bull; ANNUAL PASTORAL PLAN LAUNCHED BY THE PARISH PRIEST
+                        </marquee>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 px-3 flex-shrink-0">
+                        <a href="#news" class="text-white text-decoration-none fw-bold small"
+                            aria-label="Previous news">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                        <a href="#news" class="text-white text-decoration-none fw-bold small" aria-label="Next news">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3-Column Feature Grid: The Priest / Mission / Vision -->
+                <div class="row g-4">
+                    <!-- Column 1: The Priest -->
+                    <div class="col-12 col-md-4">
+                        <h3 class="h2 fw-normal text-dark mb-3">The Parish Priest</h3>
+                        <div class="d-flex rounded-3 overflow-hidden shadow-sm mb-3 bg-white" style="height: 250px;">
+                            <div class="flex-shrink-0"></div>
+                            <img src="image/image3.png" class="w-100 h-100 object-fit-cover"
+                                alt="Rev. Fr. Augustine - Parish Priest">
+                        </div>
+                        <p class=" text-secondary fs-6  mb-0">
+                            Rev. Fr. Augustine serves as the Parish Priest of St. Paul Catholic Parish of Duadaso.
+                            Committed to proclaiming the Gospel, celebrating the Sacraments, and nurturing unity among
+                            all Churches, Catholic schools, and lay societies across the community.
+                        </p>
+                    </div>
+
+                    <!-- Column 2: Mission -->
+                    <div id="mission" class="col-12 col-md-4">
+                        <h3 class="h2 fw-normal text-dark mb-3">Mission</h3>
+                        <div class="d-flex rounded-3 overflow-hidden shadow-sm mb-3 bg-white" style="height: 250px;">
+                            <div class="flex-shrink-0"></div>
+                            <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=800&q=80"
+                                class="w-100 h-100 object-fit-cover" alt="Parish Mission Cross">
+                        </div>
+                        <p class=" text-secondary fs-6  mb-0">
+                            We are the Catholic Parish of Duadaso bringing Christ to all people by preaching the Word of
+                            God, administering the sacraments, and providing quality education, youth formation, and
+                            charitable social services guided by Christian values.
+                        </p>
+                    </div>
+
+                    <!-- Column 3: Vision -->
+                    <div id="vision" class="col-12 col-md-4">
+                        <h3 class="h2 fw-normal text-dark mb-3">Vision</h3>
+                        <div class="d-flex rounded-3 overflow-hidden shadow-sm mb-3 bg-white" style="height: 250px;">
+                            <div class=" flex-shrink-0"></div>
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80"
+                                class="w-100 h-100 object-fit-cover" alt="Parish Vision">
+                        </div>
+                        <p class=" text-secondary fs-6  mb-0">
+                            Our vision—<em>"That They May All Be One" (John 17:21)</em>—is lived out across all
+                            outstations and local languages, uniting families, schools, and lay organisations toward
+                            vibrant faith and shared evangelization.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="institutions" class="py-5 bg-white border-bottom border-light">
+            <div class="container">
+                <div
+                    class="d-flex flex-column flex-md-row align-items-md-end justify-content-between mb-4 border-bottom border-light pb-3">
+                    <div>
+                        <span class="badge bg-primary text-white fw-bold px-3 py-2 rounded-pill mb-2">
+                            <i class="bi bi-bank2 me-1"></i> Pastoral &amp; Educational Mission
+                        </span>
+                        <h2 class="fw-bold text-dark mb-1 fs-1 tracking-tight">Explore Our Ministries &amp;
+                            Institutions
+                        </h2>
+                        <p class="text-muted mb-0 fs-6">
+                            Serving parishes, academic School, and social development centers
+                            across the District.
+                        </p>
+                    </div>
+                    <a href="offices.html" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold">
+                        View all offices &amp; departments <i class="bi bi-arrow-right ms-2 text-dark"></i>
+                    </a>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div
+                            class="card border-0 rounded-4 overflow-hidden shadow-sm h-100 position-relative text-white">
+                            <img src="https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=600&q=80"
+                                class="card-img object-fit-cover w-100" alt="Parish" style="height: 430px;">
+
+                            <div class="card-img-overlay d-flex flex-column justify-content-between p-4"
+                                style="background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.85) 100%);">
+                                <div class="d-flex justify-content-end">
+                                    <span
+                                        class="badge bg-warning text-dark fw-bold rounded-pill px-4 py-2 fs-6 shadow-sm">
+                                        3 Churches
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 text-white-50 small fw-bold text-uppercase mb-2"
+                                        style="letter-spacing: 0.08em;">
+                                        <i class="bi bi-house-heart-fill text-white fs-6"></i> Pastoral Care
+                                    </div>
+                                    <h3 class="card-title fw-bold text-white mb-2 fs-2">Church &amp; Shrine</h3>
+                                    <p class="card-text text-white-50 fs-6 lh-base mb-4">
+                                        Eucharistic worship, and community prayer centers.
+                                    </p>
+
+                                    <a href="https://www.google.com/maps/search/?api=1&query=Catholic+Church+Duadaso+No.+1+OR+Brodi+OR+Dibebi"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="text-white fw-bold text-decoration-none fs-6 d-inline-flex align-items-center gap-2">
+                                        Find Church <i class="bi bi-geo-alt-fill text-warning"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div
+                            class="card border-0 rounded-4 overflow-hidden shadow-sm h-100 position-relative text-white bg-dark">
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80"
+                                class="card-img object-fit-cover w-100" alt="Catholic Schools" style="height: 430px;">
+
+                            <div class="card-img-overlay d-flex flex-column justify-content-between p-4"
+                                style="background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.85) 100%);">
+                                <div class="d-flex justify-content-end">
+                                    <span
+                                        class="badge bg-warning text-dark fw-bold rounded-pill px-4 py-2 fs-6 shadow-sm">
+                                        5 Schools
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 text-white-50 small fw-bold text-uppercase mb-2"
+                                        style="letter-spacing: 0.08em;">
+                                        <i class="bi bi-mortarboard-fill text-white fs-6"></i> Education
+                                    </div>
+                                    <h3 class="card-title fw-bold text-white mb-2 fs-2">Schools</h3>
+                                    <p class="card-text text-white-50 fs-6 lh-base mb-4">
+                                        Providing holistic academic excellence and strong moral grounding for youth.
+                                    </p>
+
+                                    <a href="explore-schools.html"
+                                        class="text-white fw-bold text-decoration-none fs-6 d-inline-flex align-items-center gap-2">
+                                        Explore Schools <i class="bi bi-arrow-right text-warning"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div
+                            class="card border-0 rounded-4 overflow-hidden shadow-sm h-100 position-relative text-white">
+                            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80"
+                                class="card-img object-fit-cover w-100" alt="Lay Ministry" style="height: 430px;">
+
+                            <div class="card-img-overlay d-flex flex-column justify-content-between p-4"
+                                style="background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.85) 100%);">
+                                <div class="d-flex justify-content-end">
+                                    <span
+                                        class="badge bg-warning text-dark fw-bold rounded-pill px-4 py-2 fs-6 shadow-sm">
+                                        20 Bodies
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 text-white-50 small fw-bold text-uppercase mb-2"
+                                        style="letter-spacing: 0.08em;">
+                                        <i class="bi bi-people-fill text-white fs-6"></i> Parish Secretariat
+                                    </div>
+                                    <h3 class="card-title fw-bold text-white mb-2 fs-2">Parish Lay Organisations &amp;
+                                        Societies</h3>
+                                    <p class="card-text text-white-50 fs-6 lh-base mb-4">
+                                        Knights &amp; Ladies, Youth Ministry, Women Associations, and Prayer Groups.
+                                    </p>
+
+                                    <a href="join-ministry.html"
+                                        class="text-white fw-bold text-decoration-none fs-6 d-inline-flex align-items-center gap-2">
+                                        Join Ministry <i class="bi bi-arrow-right text-warning"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+        </section>
+
+
+
+        <section id="news" class="py-5 position-relative border-bottom border-light"
+            style="background: linear-gradient(rgba(251, 251, 251, 0.35), rgba(250, 255, 255, 0.35)), url('image/image202606121.png') center/cover no-repeat;">
+            <div class="container">
+
+                <!-- Centered Header Matching Reference Image -->
+                <div class="text-center mb-5 position-relative">
+                    <p class="text-dark fw-semibold small mb-1">Parish Events</p>
+                    <h3 class="fw-bold text-dark display-6 mb-0">Latest News</h3>
+
+                    <!-- Carousel Controls Positioned Top-Right -->
+                    <div
+                        class="d-flex justify-content-center justify-content-md-end gap-2 mt-3 mt-md-0 position-md-absolute top-50 end-0 translate-middle-y">
+                        <button
+                            class="btn btn-light border rounded-circle p-0 d-flex align-items-center justify-content-center shadow-sm"
+                            style="width: 38px; height: 38px;" type="button" data-bs-target="#dualNewsCarousel"
+                            data-bs-slide="prev">
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
+                        <button
+                            class="btn btn-light border rounded-circle p-0 d-flex align-items-center justify-content-center shadow-sm"
+                            style="width: 38px; height: 38px;" type="button" data-bs-target="#dualNewsCarousel"
+                            data-bs-slide="next">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="dualNewsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500">
+                    <div class="carousel-inner">
+
+                        <!-- Slide 1 -->
+                        <div class="carousel-item active">
+                            <div class="row g-4">
+
+                                <!-- Card 1 -->
+                                <div class="col-12 col-md-6">
+                                    <div class="card border-0 shadow-sm rounded-3 bg-white h-100 p-4 p-md-5">
+                                        <div class="card-body p-0 d-flex flex-column">
+                                            <h5 class="card-title fw-normal text-uppercase text-dark fs-5 lh-base mb-3">
+                                                <a href="news-christmas-program.html"
+                                                    class="text-dark text-decoration-none">
+                                                    2026 DUADASO PARISH PROVINCIAL CHRISTMAS PROGRAM HELD AT ST. PAUL
+                                                    CATHOLIC CHURCH
+                                                </a>
+                                            </h5>
+                                            <p class="text-muted small mb-4">
+                                                <i class="bi bi-calendar3 me-1"></i> 25 December 2026
+                                            </p>
+
+                                            <div class="mb-4 overflow-hidden">
+                                                <img src="https://images.unsplash.com/photo-1543807535-eceef0bc6599?auto=format&fit=crop&w=800&q=80"
+                                                    class="img-fluid w-100 object-fit-cover"
+                                                    alt="Provincial Christmas Program" style="height: 290px;">
+                                            </div>
+
+                                            <p class="card-text text-dark small lh-base mb-2">
+                                                Delegates from across the province gathered at Duadaso No. II Catholic
+                                                Church to deliberate on pastoral growth and lay involvement
+                                            </p>
+                                            <p class="text-muted small mb-4">...</p>
+
+                                            <div class="mt-auto">
+                                                <a href="news-christmas-program.html"
+                                                    class="text-decoration-none small fw-semibold d-inline-flex align-items-center gap-1"
+                                                    style="color: #84cc16;">
+                                                    Read More <i class="bi bi-arrow-right"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 2 -->
+                                <div class="col-12 col-md-6">
+                                    <div class="card border-0 shadow-sm rounded-3 bg-white h-100 p-4 p-md-5">
+                                        <div class="card-body p-0 d-flex flex-column">
+                                            <h5 class="card-title fw-normal text-uppercase text-dark fs-5 lh-base mb-3">
+                                                <a href="news-pilgrimage.html" class="text-dark text-decoration-none">
+                                                    ANNUAL PARISH PASTORAL PILGRIMAGE TO MARIAN GROTTO ANNOUNCED
+                                                </a>
+                                            </h5>
+                                            <p class="text-muted small mb-4">
+                                                <i class="bi bi-calendar3 me-1"></i> 14 November 2026
+                                            </p>
+
+                                            <div class="mb-4 overflow-hidden">
+                                                <img src="https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=800&q=80"
+                                                    class="img-fluid w-100 object-fit-cover" alt="Annual Pilgrimage"
+                                                    style="height: 290px;">
+                                            </div>
+
+                                            <p class="card-text text-dark small lh-base mb-2">
+                                                Join the clergy and faithful for the annual pilgrimage to the Marian
+                                                Grotto for prayers of peace and national thanksgiving
+                                            </p>
+                                            <p class="text-muted small mb-4">...</p>
+
+                                            <div class="mt-auto">
+                                                <a href="news-pilgrimage.html"
+                                                    class="text-decoration-none small fw-semibold d-inline-flex align-items-center gap-1"
+                                                    style="color: #84cc16;">
+                                                    Read More <i class="bi bi-arrow-right"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="carousel-item">
+                            <div class="row g-4">
+
+                                <!-- Card 3 -->
+                                <div class="col-12 col-md-6">
+                                    <div class="card border-0 shadow-sm rounded-3 bg-white h-100 p-4 p-md-5">
+                                        <div class="card-body p-0 d-flex flex-column">
+                                            <h5 class="card-title fw-normal text-uppercase text-dark fs-5 lh-base mb-3">
+                                                <a href="parish-clergy.html" class="text-dark text-decoration-none">
+                                                    VOCATIONS SUNDAY &amp; SEMINARY FORMATION APPEAL ACROSS THE PARISH
+                                                </a>
+                                            </h5>
+                                            <p class="text-muted small mb-4">
+                                                <i class="bi bi-calendar3 me-1"></i> 27 September 2026
+                                            </p>
+
+                                            <div class="mb-4 overflow-hidden">
+                                                <img src="image/image4.png" class="img-fluid w-100 object-fit-cover"
+                                                    alt="Vocations Call" style="height: 290px;">
+                                            </div>
+
+                                            <p class="card-text text-dark small lh-base mb-2">
+                                                Supporting young men discerning their call to Holy Orders in major
+                                                seminaries across Ghana
+                                            </p>
+                                            <p class="text-muted small mb-4">...</p>
+
+                                            <div class="mt-auto">
+                                                <a href="donate.html"
+                                                    class="text-decoration-none small fw-semibold d-inline-flex align-items-center gap-1"
+                                                    style="color: #84cc16;">
+                                                    Read More <i class="bi bi-arrow-right"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 4 -->
+                                <div class="col-12 col-md-6">
+                                    <div class="card border-0 shadow-sm rounded-3 bg-white h-100 p-4 p-md-5">
+                                        <div class="card-body p-0 d-flex flex-column">
+                                            <h5 class="card-title fw-normal text-uppercase text-dark fs-5 lh-base mb-3">
+                                                <a href="news-water-project.html"
+                                                    class="text-dark text-decoration-none">
+                                                    CLEAN WATER PROJECT COMMISSIONED IN RURAL OUTSTATION CHURCHES
+                                                </a>
+                                            </h5>
+                                            <p class="text-muted small mb-4">
+                                                <i class="bi bi-calendar3 me-1"></i> 18 August 2026
+                                            </p>
+
+                                            <div class="mb-4 overflow-hidden">
+                                                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80"
+                                                    class="img-fluid w-100 object-fit-cover" alt="Clean Water Project"
+                                                    style="height: 290px;">
+                                            </div>
+
+                                            <p class="card-text text-dark small lh-base mb-2">
+                                                The Parish Development Office completes borehole projects providing
+                                                clean water to over 1,000 residents
+                                            </p>
+                                            <p class="text-muted small mb-4">...</p>
+
+                                            <div class="mt-auto">
+                                                <a href="news-water-project.html"
+                                                    class="text-decoration-none small fw-semibold d-inline-flex align-items-center gap-1"
+                                                    style="color: #84cc16;">
+                                                    Read More <i class="bi bi-arrow-right"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <section class="bg-warning text-dark py-3">
+            <div class="container text-center fw-bold fs-5 text-uppercase tracking-wider">
+                <i class="bi bi-shield-lock-fill text-primary me-2"></i>
+                DUADASO PARISH — <span class="fw-normal fs-6 text-dark">THAT THEY MAY ALL BE ONE (JOHN
+                    17:21)</span>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-light pt-5 pb-4 border-top border-warning border-3">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-12 col-md-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div>
+                            <img src="image/imageDS2.jpg" alt="St. Paul Parish Logo Crest"
+                                class="rounded-circle border border-warning" width="80" height="80">
+                        </div>
+                        <div>
+                            <h5 class="text-warning fw-bold mb-0">Catholic Parish</h5>
+                            <span class="text-white-50 small fw-semibold">OF DUADASO</span>
+                        </div>
+                    </div>
+                    <p class="text-secondary small mb-3">
+                        Parish Secretariat &amp; Pastoral Center.<br>
+                        Dedicated to proclaiming the Gospel, administering sacraments, and serving humanity through
+                        education, and charitable works.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-outline-warning btn-sm rounded-circle p-0 d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px;"><i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-outline-warning btn-sm rounded-circle p-0 d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px;"><i class="bi bi-youtube"></i>
+                        </a>
+                        <a href="mailto:cpd@duaparish.org"
+                            class="btn btn-outline-warning btn-sm rounded-circle p-0 d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px;"><i class="bi bi-envelope-fill"></i>
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-outline-warning btn-sm rounded-circle p-0 d-flex align-items-center justify-content-center"
+                            style="width: 32px; height: 32px;"><i class="bi bi-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <h6 class="text-warning fw-bold mb-3">Parish</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                        <li><a href="about-us.html" class="text-secondary text-decoration-none">About Priest</a></li>
+                        <li><a href="churches.html" class="text-secondary text-decoration-none">Parish</a></li>
+                        <li><a href="parish-clergy.html" class="text-secondary text-decoration-none">Parish Clergy
+                                Directory</a></li>
+                        <li><a href="#news" class="text-secondary text-decoration-none">Parish News</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <h6 class="text-warning fw-bold mb-3">Ministries</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                        <li><a href="offices.html" class="text-secondary text-decoration-none">Parish Secretariat</a>
+                        </li>
+                        <li><a href="explore-schools.html" class="text-secondary text-decoration-none">Catholic
+                                Schools</a></li>
+                        <li><a href="parish-media.html" class="text-secondary text-decoration-none">Media Center</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <h6 class="text-warning fw-bold mb-3">Parish Secretariat</h6>
+                    <p class="text-secondary small mb-1"><i class="bi bi-envelope-fill text-danger me-2"></i>
+                        cpd@duaparish.org</p>
+                    <p class="text-secondary small mb-1"><i class="bi bi-telephone-fill text-success me-2"></i> +233 (0)
+                        342 022 850</p>
+                    <p class="text-secondary small mb-3"><i class="bi bi-clock-fill text-warning me-2"></i> Mon - Fri:
+                        8:00 AM - 4:30 PM</p>
+                    <a href="contact.html" class="btn btn-outline-warning btn-sm rounded-pill text-white fw-semibold">
+                        Send Message to St. Paul Catholic Parish Office
+                    </a>
+                </div>
+
+            </div>
+
+            <hr class="border-secondary my-3">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-secondary">
+                <p class="mb-2 mb-md-0">&copy; 2026 Catholic Parish of Duadaso. All Rights Reserved.</p>
+                <div class="d-flex gap-3">
+                    <a href="privacy-policy.html" class="text-secondary text-decoration-none">Privacy Policy</a>
+                    <a href="terms.html" class="text-secondary text-decoration-none">Terms &amp; Regulations</a>
+                    <a href="contact.html" class="text-secondary text-decoration-none">Parish Official Portal</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
